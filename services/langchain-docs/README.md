@@ -36,3 +36,4 @@ bun run --filter @autix/langchain-docs list
 | `src/long-term-memory` | [Long-term memory](https://docs.langchain.com/oss/javascript/langchain/long-term-memory) | 跨 thread 读取可运行。工具内写入见 `src/tools/store.ts` |
 | `src/mcp` | [MCP](https://docs.langchain.com/oss/javascript/langchain/mcp) | tools、connections、auth 可运行 |
 | `src/multi-agent` | [Multi-agent](https://docs.langchain.com/oss/javascript/langchain/multi-agent) | subagents、handoffs、skills、router、custom workflow 可运行 |
+| `src/case` | 综合案例，见 [learning-path.md](learning-path.md) | 出差助手可运行 |

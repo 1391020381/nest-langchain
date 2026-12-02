@@ -72,6 +72,7 @@
     "multi-agent:skills": "bun src/multi-agent/skills.ts",
     "multi-agent:router": "bun src/multi-agent/router.ts",
     "multi-agent:workflow": "bun src/multi-agent/workflow.ts",
+    "case:trip-desk": "bun src/case/trip-desk.ts",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit"
   },

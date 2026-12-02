@@ -183,6 +183,13 @@ const stages: Stage[] = [
       },
     ],
   },
+  {
+    title: "综合案例",
+    summary: "同一次 createAgent。入口 src/case/trip-desk.ts，各参数在 src/case/trip-desk/",
+    examples: rows([
+      ["bun run case:trip-desk", "src/case/trip-desk.ts", "https://docs.langchain.com/oss/javascript/langchain/agents"],
+    ]),
+  },
 ];
 
 console.log("LangChain 学习路径");

@@ -288,4 +288,16 @@ bun run --filter @autix/langchain-docs multi-agent:router
 bun run --filter @autix/langchain-docs multi-agent:workflow
 ```
 
+## 综合案例
+
+`case:trip-desk` 把上面的主参数放进同一次出差助手。邮箱先脱敏，出行偏好写进 `store`，查天气时推一条自定义进度，子代理写一句城市备注，`send_email` 停住并等终端输入 `approve` 或 `reject` 后才继续，结束时交出 `structuredResponse`。换一个 `thread_id` 再读偏好，读到的仍是 `store`。
+
+入口是 `src/case/trip-desk.ts`。各参数拆在 `src/case/trip-desk/`：`messages.ts`、`plan.ts`、`memory.ts`、`tools.ts`、`middleware.ts`、`agent.ts`、`stream.ts`、`run.ts`。
+
+这一步要等终端输入。`--filter` 不会把键盘交给脚本，所以直接运行文件：
+
+```bash
+bun services/langchain-docs/src/case/trip-desk.ts
+```
+
 再往后是部署、观测和评估：[LangSmith](https://docs.langchain.com/oss/javascript/langchain/observability)、[测试](https://docs.langchain.com/oss/javascript/langchain/test)、[部署](https://docs.langchain.com/oss/javascript/langchain/deploy)。它们观察和交付这条循环，不改变 `createAgent` 的参数形状。
