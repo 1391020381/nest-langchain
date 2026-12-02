@@ -30,23 +30,23 @@ flowchart TD
 
 官网侧栏按能力分组。下面按依赖重排。走查和清单在 [Thinking in the Graph API](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api) 和 [Build checklist](https://docs.langchain.com/oss/javascript/langgraph/use-graph-api)。
 
-| 顺序 | 组成 | 作用 | 官网 |
-| --- | --- | --- | --- |
-| 0 | `State` + `addNode` + `addEdge` + `compile` | 最小图能跑起来 | [Graph API](https://docs.langchain.com/oss/javascript/langgraph/graph-api)、[Overview](https://docs.langchain.com/oss/javascript/langgraph/overview) |
-| 1 | Quickstart 的两个节点和条件边 | 模型决定调工具，工具结果回到 `messages` | [Quickstart](https://docs.langchain.com/oss/javascript/langgraph/quickstart) |
-| 2 | `StateSchema` | reducer、`MessagesValue`、输入输出 schema | [Define and update state](https://docs.langchain.com/oss/javascript/langgraph/graph-api-state) |
-| 3 | 边 | 顺序、并行、分支、循环 | [Control flow](https://docs.langchain.com/oss/javascript/langgraph/graph-api-control-flow) |
-| 4 | `Send`、`Command` | 动态扇出。更新状态并指定下一节点 | [Send and Command](https://docs.langchain.com/oss/javascript/langgraph/graph-api-send-command) |
-| 5 | 节点选项 | 重试、超时、缓存、出错后怎么继续 | [Nodes](https://docs.langchain.com/oss/javascript/langgraph/graph-api-nodes)、[Fault tolerance](https://docs.langchain.com/oss/javascript/langgraph/fault-tolerance) |
-| 6 | `checkpointer` | 同一条 `thread_id` 上的短期记忆 | [Persistence](https://docs.langchain.com/oss/javascript/langgraph/persistence)、[Checkpointers](https://docs.langchain.com/oss/javascript/langgraph/checkpointers)、[Memory](https://docs.langchain.com/oss/javascript/langgraph/add-memory) |
-| 7 | `stream` / `streamEvents` | 看见同一次运行的中间结果。这是调用方式 | [Streaming](https://docs.langchain.com/oss/javascript/langgraph/streaming)、[Event streaming](https://docs.langchain.com/oss/javascript/langgraph/event-streaming) |
-| 8 | `interrupt` | 节点里暂停。恢复用 `Command` | [Interrupts](https://docs.langchain.com/oss/javascript/langgraph/interrupts) |
-| 9 | `store` | 跨 thread 的键值 | [Stores](https://docs.langchain.com/oss/javascript/langgraph/stores) |
-| 10 | 历史 checkpoint | 重放或分叉 | [Time travel](https://docs.langchain.com/oss/javascript/langgraph/use-time-travel) |
-| 11 | 子图 | 编译过的图嵌进父图 | [Subgraphs](https://docs.langchain.com/oss/javascript/langgraph/use-subgraphs) |
-| 12 | 工作流和 agent | 路径预先写死，或交给模型选工具 | [Workflows and agents](https://docs.langchain.com/oss/javascript/langgraph/workflows-agents) |
-| 13 | `entrypoint`、`task` | 现成函数接上同一套运行时 | [Functional API](https://docs.langchain.com/oss/javascript/langgraph/functional-api) |
-| 14 | 教程 | 检索和 SQL | [Agentic RAG](https://docs.langchain.com/oss/javascript/langgraph/agentic-rag)、[SQL agent](https://docs.langchain.com/oss/javascript/langgraph/sql-agent) |
+| 顺序 | 组成 | 目录 | 作用 | 官网 |
+| --- | --- | --- | --- | --- |
+| 0 | `State` + `addNode` + `addEdge` + `compile` | `src/graph-api`、`src/overview` | 最小图能跑起来 | [Graph API](https://docs.langchain.com/oss/javascript/langgraph/graph-api)、[Overview](https://docs.langchain.com/oss/javascript/langgraph/overview) |
+| 1 | Quickstart 的两个节点和条件边 | `src/quickstart` | 模型决定调工具，工具结果回到 `messages` | [Quickstart](https://docs.langchain.com/oss/javascript/langgraph/quickstart) |
+| 2 | `StateSchema` | `src/graph-api-state` | reducer、`MessagesValue`、输入输出 schema | [Define and update state](https://docs.langchain.com/oss/javascript/langgraph/graph-api-state) |
+| 3 | 边 | `src/graph-api-control-flow` | 顺序、并行、分支、循环 | [Control flow](https://docs.langchain.com/oss/javascript/langgraph/graph-api-control-flow) |
+| 4 | `Send`、`Command` | `src/graph-api-send-command` | 动态扇出。更新状态并指定下一节点 | [Send and Command](https://docs.langchain.com/oss/javascript/langgraph/graph-api-send-command) |
+| 5 | 节点选项 | `src/graph-api-nodes`、`src/fault-tolerance` | 重试、超时、缓存、出错后怎么继续 | [Nodes](https://docs.langchain.com/oss/javascript/langgraph/graph-api-nodes)、[Fault tolerance](https://docs.langchain.com/oss/javascript/langgraph/fault-tolerance) |
+| 6 | `checkpointer` | `src/persistence`、`src/checkpointers`、`src/add-memory` | 同一条 `thread_id` 上的短期记忆 | [Persistence](https://docs.langchain.com/oss/javascript/langgraph/persistence)、[Checkpointers](https://docs.langchain.com/oss/javascript/langgraph/checkpointers)、[Memory](https://docs.langchain.com/oss/javascript/langgraph/add-memory) |
+| 7 | `stream` / `streamEvents` | `src/streaming`、`src/event-streaming` | 看见同一次运行的中间结果。这是调用方式 | [Streaming](https://docs.langchain.com/oss/javascript/langgraph/streaming)、[Event streaming](https://docs.langchain.com/oss/javascript/langgraph/event-streaming) |
+| 8 | `interrupt` | `src/interrupts` | 节点里暂停。恢复用 `Command` | [Interrupts](https://docs.langchain.com/oss/javascript/langgraph/interrupts) |
+| 9 | `store` | `src/stores` | 跨 thread 的键值。`src/add-memory` 的长期一节也在这一步 | [Stores](https://docs.langchain.com/oss/javascript/langgraph/stores) |
+| 10 | 历史 checkpoint | `src/use-time-travel` | 重放或分叉 | [Time travel](https://docs.langchain.com/oss/javascript/langgraph/use-time-travel) |
+| 11 | 子图 | `src/use-subgraphs` | 编译过的图嵌进父图 | [Subgraphs](https://docs.langchain.com/oss/javascript/langgraph/use-subgraphs) |
+| 12 | 工作流和 agent | `src/workflows-agents` | 路径预先写死，或交给模型选工具 | [Workflows and agents](https://docs.langchain.com/oss/javascript/langgraph/workflows-agents) |
+| 13 | `entrypoint`、`task` | `src/functional-api` | 现成函数接上同一套运行时 | [Functional API](https://docs.langchain.com/oss/javascript/langgraph/functional-api) |
+| 14 | 教程 | `src/agentic-rag`、`src/sql-agent` | 检索和 SQL | [Agentic RAG](https://docs.langchain.com/oss/javascript/langgraph/agentic-rag)、[SQL agent](https://docs.langchain.com/oss/javascript/langgraph/sql-agent) |
 
 ## 0. 最小图
 
