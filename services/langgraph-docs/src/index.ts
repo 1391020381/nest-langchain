@@ -2,6 +2,7 @@ type Page = {
   dir: string;
   doc: string;
   run?: string;
+  runs?: string[];
 };
 
 type Group = {
@@ -34,7 +35,20 @@ const stages: Stage[] = [
   {
     title: "1 Quickstart",
     summary: "计算器。模型节点、工具节点、条件边，工具结果回到 messages",
-    pages: [page("quickstart")],
+    pages: [
+      {
+        ...page("quickstart"),
+        runs: [
+          "bun run quickstart:tools",
+          "bun run quickstart:state",
+          "bun run quickstart:llm-call",
+          "bun run quickstart:tool-node",
+          "bun run quickstart:should-continue",
+          "bun run quickstart:loop",
+          "bun run quickstart",
+        ],
+      },
+    ],
   },
   {
     title: "2 State",
@@ -180,7 +194,8 @@ for (const stage of stages) {
     const pad = group.label ? "    " : "  ";
     for (const item of group.pages) {
       console.log(`${pad}${item.dir}`);
-      if (item.run) console.log(`${pad}  ${item.run}`);
+      const commands = item.runs ?? (item.run === undefined ? [] : [item.run]);
+      for (const command of commands) console.log(`${pad}  ${command}`);
       console.log(`${pad}  ${item.doc}`);
     }
   }

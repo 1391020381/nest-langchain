@@ -4,12 +4,18 @@
 
 学习顺序按 `StateGraph` 的组成展开，写在 [learning-path.md](learning-path.md)。官网侧栏按能力分组。学习路线按依赖重排。
 
-`src/graph-api` 和 `src/overview` 可以跑最小图。其余示例还没写。`list` 打印目录和官网链接。
+`src/graph-api` 和 `src/overview` 可以跑最小图。`src/quickstart` 是计算器，分步脚本见 [learning-path.md](learning-path.md)。其余示例还没写。`list` 打印目录和官网链接。
+
+模型名和密钥放在本目录的 `.env`。
 
 ```bash
+cp services/langgraph-docs/.env.example services/langgraph-docs/.env
+# 填写 LANGCHAIN_MODEL 和对应厂商的 API Key
+
 bun run --filter @autix/langgraph-docs list
 bun run --filter @autix/langgraph-docs graph-api
 bun run --filter @autix/langgraph-docs overview
+bun run --filter @autix/langgraph-docs quickstart
 ```
 
 ## 目录

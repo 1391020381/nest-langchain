@@ -26,7 +26,7 @@ flowchart TD
   edge -->|END| done["结束，或停在 interrupt"]
 ```
 
-命令在仓库根目录执行。`bun run --filter @autix/langgraph-docs list` 按下面的顺序打印目录和官网链接。`src/graph-api` 和 `src/overview` 可以跑。其余目录还没有脚本。`src/` 里的文件夹名是官网 URL 的章节名。
+命令在仓库根目录执行。`bun run --filter @autix/langgraph-docs list` 按下面的顺序打印目录和官网链接。`src/graph-api`、`src/overview` 和 `src/quickstart` 可以跑。其余目录还没有脚本。`src/` 里的文件夹名是官网 URL 的章节名。
 
 官网侧栏按能力分组。下面按依赖重排。走查和清单在 [Thinking in the Graph API](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api) 和 [Build checklist](https://docs.langchain.com/oss/javascript/langgraph/use-graph-api)。
 
@@ -73,7 +73,21 @@ bun run --filter @autix/langgraph-docs overview
 6. `toolNode` 固定回到 `llmCall`。这就是循环。
 7. `compile` 之后 `invoke`。输入是 `Add 3 and 4.`，工具结果是 `7`。
 
-LangSmith 追踪是可选的环境变量，不单独立一步。目录是 `src/quickstart`。落地脚本时按上面的步拆开。模型名放到本目录的 `.env`，读法和 `services/langchain-docs` 相同。这一轮还没有 `model.ts`。
+LangSmith 追踪是可选的环境变量，不单独立一步。
+
+脚本在 `src/quickstart`，按上面的步拆开。`quickstart` 跑最后一步。
+
+```bash
+bun run --filter @autix/langgraph-docs quickstart:tools
+bun run --filter @autix/langgraph-docs quickstart:state
+bun run --filter @autix/langgraph-docs quickstart:llm-call
+bun run --filter @autix/langgraph-docs quickstart:tool-node
+bun run --filter @autix/langgraph-docs quickstart:should-continue
+bun run --filter @autix/langgraph-docs quickstart:loop
+bun run --filter @autix/langgraph-docs quickstart
+```
+
+模型名放在 `services/langgraph-docs/.env`（见 `.env.example`）。变量和读法与 `services/langchain-docs` 相同，读取写在 `src/quickstart/tools.ts`。这一轮还没有 `model.ts`。
 
 ## 2. `StateSchema`
 
