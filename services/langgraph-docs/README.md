@@ -4,10 +4,12 @@
 
 学习顺序按 `StateGraph` 的组成展开，写在 [learning-path.md](learning-path.md)。官网侧栏按能力分组。学习路线按依赖重排。
 
-示例脚本还没写。`list` 打印目录和官网链接。
+`src/graph-api` 和 `src/overview` 可以跑最小图。其余示例还没写。`list` 打印目录和官网链接。
 
 ```bash
 bun run --filter @autix/langgraph-docs list
+bun run --filter @autix/langgraph-docs graph-api
+bun run --filter @autix/langgraph-docs overview
 ```
 
 ## 目录

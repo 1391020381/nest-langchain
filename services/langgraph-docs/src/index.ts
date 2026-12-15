@@ -1,6 +1,7 @@
 type Page = {
   dir: string;
   doc: string;
+  run?: string;
 };
 
 type Group = {
@@ -25,7 +26,10 @@ const stages: Stage[] = [
   {
     title: "0 最小图",
     summary: "StateSchema、addNode、addEdge、compile，然后 invoke",
-    pages: [page("graph-api"), page("overview")],
+    pages: [
+      { ...page("graph-api"), run: "bun run graph-api" },
+      { ...page("overview"), run: "bun run overview" },
+    ],
   },
   {
     title: "1 Quickstart",
@@ -176,6 +180,7 @@ for (const stage of stages) {
     const pad = group.label ? "    " : "  ";
     for (const item of group.pages) {
       console.log(`${pad}${item.dir}`);
+      if (item.run) console.log(`${pad}  ${item.run}`);
       console.log(`${pad}  ${item.doc}`);
     }
   }

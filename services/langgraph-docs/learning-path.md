@@ -26,7 +26,7 @@ flowchart TD
   edge -->|END| done["结束，或停在 interrupt"]
 ```
 
-命令在仓库根目录执行。`bun run --filter @autix/langgraph-docs list` 按下面的顺序打印目录和官网链接。示例脚本还没写。`src/` 里的文件夹名是官网 URL 的章节名。
+命令在仓库根目录执行。`bun run --filter @autix/langgraph-docs list` 按下面的顺序打印目录和官网链接。`src/graph-api` 和 `src/overview` 可以跑。其余目录还没有脚本。`src/` 里的文件夹名是官网 URL 的章节名。
 
 官网侧栏按能力分组。下面按依赖重排。走查和清单在 [Thinking in the Graph API](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api) 和 [Build checklist](https://docs.langchain.com/oss/javascript/langgraph/use-graph-api)。
 
@@ -52,7 +52,12 @@ flowchart TD
 
 [Graph API](https://docs.langchain.com/oss/javascript/langgraph/graph-api) 上的最小例子没有模型。`StateSchema` 里放一个字符串字段。一个节点在这个字段后面拼一个字符。`START` 进入这个节点，节点再接到 `END`。`compile()` 之后 `invoke`，字段上多了这个字符。
 
-[Overview](https://docs.langchain.com/oss/javascript/langgraph/overview) 是同一条路径。状态改成 `MessagesValue`，节点返回一条 AI 消息。先读 `src/graph-api`，再读 `src/overview`。
+[Overview](https://docs.langchain.com/oss/javascript/langgraph/overview) 是同一条路径。状态改成 `MessagesValue`，节点返回一条 AI 消息。先读 `src/graph-api/minimal.ts`，再读 `src/overview/messages.ts`。
+
+```bash
+bun run --filter @autix/langgraph-docs graph-api
+bun run --filter @autix/langgraph-docs overview
+```
 
 ## 1. Quickstart
 
