@@ -22,6 +22,13 @@
     "graph-api-state:private": "bun src/graph-api-state/private.ts",
     "graph-api-state:stream": "bun src/graph-api-state/stream.ts",
     "graph-api-state": "bun src/graph-api-state/overwrite.ts && bun src/graph-api-state/reducer.ts && bun src/graph-api-state/messages.ts && bun src/graph-api-state/untracked.ts && bun src/graph-api-state/input-output.ts && bun src/graph-api-state/private.ts && bun src/graph-api-state/stream.ts",
+    "graph-api-control-flow:sequence": "bun src/graph-api-control-flow/sequence.ts",
+    "graph-api-control-flow:parallel": "bun src/graph-api-control-flow/parallel.ts",
+    "graph-api-control-flow:defer": "bun src/graph-api-control-flow/defer.ts",
+    "graph-api-control-flow:branch": "bun src/graph-api-control-flow/branch.ts",
+    "graph-api-control-flow:loop": "bun src/graph-api-control-flow/loop.ts",
+    "graph-api-control-flow:recursion": "bun src/graph-api-control-flow/recursion.ts",
+    "graph-api-control-flow": "bun src/graph-api-control-flow/sequence.ts && bun src/graph-api-control-flow/parallel.ts && bun src/graph-api-control-flow/defer.ts && bun src/graph-api-control-flow/branch.ts && bun src/graph-api-control-flow/loop.ts && bun src/graph-api-control-flow/recursion.ts",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit"
   },

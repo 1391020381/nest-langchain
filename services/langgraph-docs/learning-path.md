@@ -26,7 +26,7 @@ flowchart TD
   edge -->|END| done["结束，或停在 interrupt"]
 ```
 
-命令在仓库根目录执行。`bun run --filter @autix/langgraph-docs list` 按下面的顺序打印目录和官网链接。`src/graph-api`、`src/overview`、`src/quickstart` 和 `src/graph-api-state` 可以跑。其余目录还没有脚本。`src/` 里的文件夹名是官网 URL 的章节名。
+命令在仓库根目录执行。`bun run --filter @autix/langgraph-docs list` 按下面的顺序打印目录和官网链接。`src/graph-api`、`src/overview`、`src/quickstart`、`src/graph-api-state` 和 `src/graph-api-control-flow` 可以跑。其余目录还没有脚本。`src/` 里的文件夹名是官网 URL 的章节名。
 
 官网侧栏按能力分组。下面按依赖重排。走查和清单在 [Thinking in the Graph API](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api) 和 [Build checklist](https://docs.langchain.com/oss/javascript/langgraph/use-graph-api)。
 
@@ -124,7 +124,26 @@ bun run --filter @autix/langgraph-docs graph-api-state
 
 [Control flow](https://docs.langchain.com/oss/javascript/langgraph/graph-api-control-flow) 是边。固定边用 `addEdge`。条件边用 `addConditionalEdges`，函数读 state，返回下一个节点的名字或 `END`。
 
-顺序是多条固定边。并行是同一个超步里，多个节点都从同一个起点出发。循环是一条边指回前面的节点。Quickstart 里 `toolNode` 回到 `llmCall` 就是循环。目录是 `src/graph-api-control-flow`。
+顺序是多条固定边。并行是同一个超步里，多个节点都从同一个起点出发。两条分支不等长时，`defer: true` 或列表形式的 `addEdge` 等两边都到了再汇合。分开写的两条边则会每到一边就汇合一次。循环是一条边指回前面的节点。条件边在达到停止条件时返回 `END`。`recursionLimit` 限制超步次数，超出后抛出 `GraphRecursionError`。Quickstart 里 `toolNode` 回到 `llmCall` 就是循环。目录是 `src/graph-api-control-flow`。
+
+脚本按这些走法拆开。`graph-api-control-flow` 按顺序跑完。
+
+1. 顺序。`step1` 到 `step3`。
+2. 并行。`b` 和 `c` 在同一个超步，然后汇合到 `d`。
+3. 不等长分支。`defer` 和列表边等齐再跑 `d`。分开的边让 `d` 跑两次。
+4. 条件边。返回一个节点，或同时返回多个节点。
+5. 循环。`b` 回到 `a`，长度够了就 `END`。
+6. `recursionLimit`。超步次数到了就抛出 `GraphRecursionError`。
+
+```bash
+bun run --filter @autix/langgraph-docs graph-api-control-flow:sequence
+bun run --filter @autix/langgraph-docs graph-api-control-flow:parallel
+bun run --filter @autix/langgraph-docs graph-api-control-flow:defer
+bun run --filter @autix/langgraph-docs graph-api-control-flow:branch
+bun run --filter @autix/langgraph-docs graph-api-control-flow:loop
+bun run --filter @autix/langgraph-docs graph-api-control-flow:recursion
+bun run --filter @autix/langgraph-docs graph-api-control-flow
+```
 
 ## 4. `Send` 与 `Command`
 

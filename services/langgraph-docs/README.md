@@ -4,7 +4,7 @@
 
 学习顺序按 `StateGraph` 的组成展开，写在 [learning-path.md](learning-path.md)。官网侧栏按能力分组。学习路线按依赖重排。
 
-`src/graph-api` 和 `src/overview` 可以跑最小图。`src/quickstart` 是计算器。`src/graph-api-state` 是状态怎么合并。分步脚本见 [learning-path.md](learning-path.md)。其余示例还没写。`list` 打印目录和官网链接。
+`src/graph-api` 和 `src/overview` 可以跑最小图。`src/quickstart` 是计算器。`src/graph-api-state` 是状态怎么合并。`src/graph-api-control-flow` 是边怎么走。分步脚本见 [learning-path.md](learning-path.md)。其余示例还没写。`list` 打印目录和官网链接。
 
 模型名和密钥放在本目录的 `.env`。
 
@@ -17,6 +17,7 @@ bun run --filter @autix/langgraph-docs graph-api
 bun run --filter @autix/langgraph-docs overview
 bun run --filter @autix/langgraph-docs quickstart
 bun run --filter @autix/langgraph-docs graph-api-state
+bun run --filter @autix/langgraph-docs graph-api-control-flow
 ```
 
 ## 目录

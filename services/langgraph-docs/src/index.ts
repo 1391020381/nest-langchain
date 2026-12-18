@@ -72,7 +72,20 @@ const stages: Stage[] = [
   {
     title: "3 控制流",
     summary: "顺序、并行、条件边、循环",
-    pages: [page("graph-api-control-flow")],
+    pages: [
+      {
+        ...page("graph-api-control-flow"),
+        runs: [
+          "bun run graph-api-control-flow:sequence",
+          "bun run graph-api-control-flow:parallel",
+          "bun run graph-api-control-flow:defer",
+          "bun run graph-api-control-flow:branch",
+          "bun run graph-api-control-flow:loop",
+          "bun run graph-api-control-flow:recursion",
+          "bun run graph-api-control-flow",
+        ],
+      },
+    ],
   },
   {
     title: "4 Send 与 Command",
