@@ -29,6 +29,10 @@
     "graph-api-control-flow:loop": "bun src/graph-api-control-flow/loop.ts",
     "graph-api-control-flow:recursion": "bun src/graph-api-control-flow/recursion.ts",
     "graph-api-control-flow": "bun src/graph-api-control-flow/sequence.ts && bun src/graph-api-control-flow/parallel.ts && bun src/graph-api-control-flow/defer.ts && bun src/graph-api-control-flow/branch.ts && bun src/graph-api-control-flow/loop.ts && bun src/graph-api-control-flow/recursion.ts",
+    "graph-api-send-command:send": "bun src/graph-api-send-command/send.ts",
+    "graph-api-send-command:command": "bun src/graph-api-send-command/command.ts",
+    "graph-api-send-command:parent": "bun src/graph-api-send-command/parent.ts",
+    "graph-api-send-command": "bun src/graph-api-send-command/send.ts && bun src/graph-api-send-command/command.ts && bun src/graph-api-send-command/parent.ts",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit"
   },

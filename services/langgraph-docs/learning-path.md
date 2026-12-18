@@ -26,7 +26,7 @@ flowchart TD
   edge -->|END| done["结束，或停在 interrupt"]
 ```
 
-命令在仓库根目录执行。`bun run --filter @autix/langgraph-docs list` 按下面的顺序打印目录和官网链接。`src/graph-api`、`src/overview`、`src/quickstart`、`src/graph-api-state` 和 `src/graph-api-control-flow` 可以跑。其余目录还没有脚本。`src/` 里的文件夹名是官网 URL 的章节名。
+命令在仓库根目录执行。`bun run --filter @autix/langgraph-docs list` 按下面的顺序打印目录和官网链接。`src/graph-api`、`src/overview`、`src/quickstart`、`src/graph-api-state`、`src/graph-api-control-flow` 和 `src/graph-api-send-command` 可以跑。其余目录还没有脚本。`src/` 里的文件夹名是官网 URL 的章节名。
 
 官网侧栏按能力分组。下面按依赖重排。走查和清单在 [Thinking in the Graph API](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api) 和 [Build checklist](https://docs.langchain.com/oss/javascript/langgraph/use-graph-api)。
 
@@ -151,7 +151,22 @@ bun run --filter @autix/langgraph-docs graph-api-control-flow
 
 `Send` 指定节点名，并带上给这个节点的一份输入。映射再归约时，有多少项就发多少个 `Send`。`Command` 在一次返回里同时改 state，并指定下一个节点。
 
-`interrupt` 恢复时，外面传入的 `Command({ resume })` 变成节点里 `interrupt()` 的返回值。暂停本身依赖第 6 步的 checkpointer，放在第 8 步。目录是 `src/graph-api-send-command`。
+`interrupt` 恢复时，外面传入的 `Command({ resume })` 变成节点里 `interrupt()` 的返回值。暂停本身依赖第 6 步的 checkpointer，放在第 8 步。从子图跳到父图用 `Command.PARENT`。子图本身的更多用法在第 11 步。目录是 `src/graph-api-send-command`。
+
+官网示例里 `Command` 用随机数选路。这里改成传入字母，断言才能固定。
+
+脚本按这三样拆开。`graph-api-send-command` 按顺序跑完。
+
+1. `Send`。有多少个 subject，就发多少个 `Send`。每个 worker 只看到 `{ subject }`。
+2. `Command`。一次返回里改 `foo`，并 `goto` 下一个节点。`ends` 声明可以去哪些节点。
+3. `Command.PARENT`。子图节点改父图的状态，并跳到父图的节点。
+
+```bash
+bun run --filter @autix/langgraph-docs graph-api-send-command:send
+bun run --filter @autix/langgraph-docs graph-api-send-command:command
+bun run --filter @autix/langgraph-docs graph-api-send-command:parent
+bun run --filter @autix/langgraph-docs graph-api-send-command
+```
 
 ## 5. 节点选项
 

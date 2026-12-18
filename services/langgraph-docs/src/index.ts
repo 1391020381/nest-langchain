@@ -90,7 +90,17 @@ const stages: Stage[] = [
   {
     title: "4 Send 与 Command",
     summary: "Send 动态扇出。Command 同时改 state 并指定下一节点",
-    pages: [page("graph-api-send-command")],
+    pages: [
+      {
+        ...page("graph-api-send-command"),
+        runs: [
+          "bun run graph-api-send-command:send",
+          "bun run graph-api-send-command:command",
+          "bun run graph-api-send-command:parent",
+          "bun run graph-api-send-command",
+        ],
+      },
+    ],
   },
   {
     title: "5 节点选项",
