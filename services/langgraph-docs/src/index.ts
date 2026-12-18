@@ -53,7 +53,21 @@ const stages: Stage[] = [
   {
     title: "2 State",
     summary: "reducer、MessagesValue、输入输出 schema、私有字段",
-    pages: [page("graph-api-state")],
+    pages: [
+      {
+        ...page("graph-api-state"),
+        runs: [
+          "bun run graph-api-state:overwrite",
+          "bun run graph-api-state:reducer",
+          "bun run graph-api-state:messages",
+          "bun run graph-api-state:untracked",
+          "bun run graph-api-state:input-output",
+          "bun run graph-api-state:private",
+          "bun run graph-api-state:stream",
+          "bun run graph-api-state",
+        ],
+      },
+    ],
   },
   {
     title: "3 控制流",

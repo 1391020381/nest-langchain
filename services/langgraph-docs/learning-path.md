@@ -26,7 +26,7 @@ flowchart TD
   edge -->|END| done["结束，或停在 interrupt"]
 ```
 
-命令在仓库根目录执行。`bun run --filter @autix/langgraph-docs list` 按下面的顺序打印目录和官网链接。`src/graph-api`、`src/overview` 和 `src/quickstart` 可以跑。其余目录还没有脚本。`src/` 里的文件夹名是官网 URL 的章节名。
+命令在仓库根目录执行。`bun run --filter @autix/langgraph-docs list` 按下面的顺序打印目录和官网链接。`src/graph-api`、`src/overview`、`src/quickstart` 和 `src/graph-api-state` 可以跑。其余目录还没有脚本。`src/` 里的文件夹名是官网 URL 的章节名。
 
 官网侧栏按能力分组。下面按依赖重排。走查和清单在 [Thinking in the Graph API](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api) 和 [Build checklist](https://docs.langchain.com/oss/javascript/langgraph/use-graph-api)。
 
@@ -93,11 +93,32 @@ bun run --filter @autix/langgraph-docs quickstart
 
 [Define and update state](https://docs.langchain.com/oss/javascript/langgraph/graph-api-state) 规定节点怎么改共享状态。没有 reducer 时，节点返回的字段覆盖旧值。节点只返回它改的那几项，其它字段留着。
 
-reducer 是一个二元函数。左边是这个字段的当前值，右边是节点这次返回的更新。`ReducedValue` 把这个函数挂到字段上，用来追加列表或累加数字。`MessagesValue` 是消息列表自带的 reducer。`UntrackedValue` 不写进 checkpoint。
+reducer 是一个二元函数。左边是这个字段的当前值，右边是节点这次返回的更新。`ReducedValue` 把这个函数挂到字段上，用来追加列表或累加数字。返回的空数组会并进左边，字段不会被清空。这一次要整段换掉时，用 `Overwrite`。`MessagesValue` 是消息列表自带的 reducer。`UntrackedValue` 不写进 checkpoint。
 
 输入 schema 和输出 schema 可以比内部状态窄。私有字段给内部节点用。`invoke` 的参数和返回值看不到这些字段。流默认仍能看见它们。目录是 `src/graph-api-state`。
 
-本仓库和 `langchain-docs` 一样使用 Zod 3.25。官网 Quickstart 有一处从 `zod/v4` 导入。示例落地时用本包的 `zod`。
+本仓库和 `langchain-docs` 一样使用 Zod 3.25。官网这一页有几处从 `zod/v4` 导入。示例落地时用本包的 `zod`。
+
+脚本按这些概念拆开。`graph-api-state` 按顺序跑完。
+
+1. 没有 reducer。返回的字段覆盖旧值，没返回的字段留着。
+2. `ReducedValue`。空数组不清空。`Overwrite` 整段换掉。
+3. `MessagesValue`。`{ role, content }` 也能追加。
+4. `UntrackedValue`。这一轮读得到，checkpoint 里没有。
+5. 输入 schema 和输出 schema 比内部状态窄。
+6. 私有字段只在节点之间传递。`invoke` 的返回值看不到。
+7. `streamMode: "values"` 默认仍能看见私有字段。`outputKeys` 可以收窄。
+
+```bash
+bun run --filter @autix/langgraph-docs graph-api-state:overwrite
+bun run --filter @autix/langgraph-docs graph-api-state:reducer
+bun run --filter @autix/langgraph-docs graph-api-state:messages
+bun run --filter @autix/langgraph-docs graph-api-state:untracked
+bun run --filter @autix/langgraph-docs graph-api-state:input-output
+bun run --filter @autix/langgraph-docs graph-api-state:private
+bun run --filter @autix/langgraph-docs graph-api-state:stream
+bun run --filter @autix/langgraph-docs graph-api-state
+```
 
 ## 3. 控制流
 
